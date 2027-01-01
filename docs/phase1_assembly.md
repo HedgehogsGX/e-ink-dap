@@ -1,8 +1,26 @@
 # Phase 1 assembly guide (breadboard prototype)
 
+## Display and touch only
+
+[Watch the 3D assembly animation](phase1-display/assembly-3d.mp4) · [Open the 46-step picture guide](phase1-display/index.html) · [Print the A4 guide](../output/pdf/phase1-display.pdf) · [Watch the picture walkthrough](phase1-display/assembly.mp4)
+
+[![3D view of the e-ink panel on paper, the blue adapter on a box and the DevKitC on the breadboard](phase1-display/bench.jpg)](phase1-display/index.html)
+
+For steps 1 and 2, use the black DevKitC, the blue FTS02 adapter, the 3.7-inch touch panel, a breadboard, 15 male–male jumpers and a USB data cable. A cardboard box and paper support the glass. Leave the SD card, DAC, keys and battery out. **Unplug USB before touching the wiring or ribbons.**
+
+The **3D animation** (4:09, silent with English subtitles) shows the ESP32 going in at 0:09, the two power jumpers at 0:23 and the 13 FTS02 leads at 1:17. Each jumper has its own chapter. Follow the yellow circle on the left, then the one on the right. The middle view shows the whole wire. Earlier leads fade in the close-ups to keep the target visible.
+
+The animation connects both ends of each lead before starting the next. Leave slack in the 20 cm wires, support the bundle while turning the adapter at 3:06, then fit the ribbons at 3:19. If a lead would pull tight, follow §§2.2–2.3 below and connect the breadboard ends after the turn. The pin assignments are identical. The test screens from 3:46 illustrate the expected results.
+
+Open the HTML file in a browser, then use **Next** or the arrow keys. **Wire list** opens either end of a lead. The same list is on page 16 of the PDF. The **picture walkthrough** covers setup at 0:00, power at 0:40, the rear socket at 1:15, the breadboard at 3:03, ribbons at 4:41 and tests at 5:31.
+
+The pictures use the first five holes of the rail pair directly to the right of the left strip. Count rail holes from the USB end separately from the terminal rows. Connect R22 (3V3) to red + hole 5 and L1 (G) to blue − hole 5. FTS02 pin 1 goes to red + hole 1, pin 6 to blue − hole 1 and pin 25 to blue − hole 3. Use the printed signs on the rails. A split farther down the rails does not affect these five connections.
+
+## Full prototype
+
 This guide puts the Phase 1 parts together on the breadboard one subsystem at a time, testing each before adding the next (PROJECT.md §6). At the end the DevKitC drives the e-paper and touch (through the FTS02), the microSD breakout, the CS4398 DAC board and four keys.
 
-The pin numbers come from `include/pins.h`, the only authoritative pin map. If this guide and `pins.h` ever disagree, `pins.h` wins: rerun `uv run tools/make_wiring_diagram.py` and follow the new diagram.
+The pin numbers come from `include/pins.h`, the only authoritative pin map. If it changes, run `uv run tools/make_wiring_diagram.py` and follow the updated diagram. For the display pictures, check the written instructions against the new map, then run `python3 tools/display_guide/build.py --render` with Blender 4.4 and `python3 tools/display_guide/export.py --video` with Playwright, Chromium and FFmpeg. To rebuild the 3D animation on a Mac with Metal, run `python -B tools/display_guide/motion/movie.py` with Blender 4.4, the Xcode command line tools, NumPy, Pillow and FFmpeg.
 
 ![Wiring map](phase1_wiring.svg)
 
